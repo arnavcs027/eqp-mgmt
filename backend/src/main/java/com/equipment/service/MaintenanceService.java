@@ -6,7 +6,6 @@ import com.equipment.model.Equipment;
 import com.equipment.model.MaintenanceLog;
 import com.equipment.repository.EquipmentRepository;
 import com.equipment.repository.MaintenanceLogRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,11 +13,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class MaintenanceService {
 
     private final MaintenanceLogRepository maintenanceLogRepository;
     private final EquipmentRepository equipmentRepository;
+
+    public MaintenanceService(MaintenanceLogRepository maintenanceLogRepository,
+                              EquipmentRepository equipmentRepository) {
+        this.maintenanceLogRepository = maintenanceLogRepository;
+        this.equipmentRepository = equipmentRepository;
+    }
 
     @Transactional
     public Dtos.MaintenanceResponse logMaintenance(Dtos.MaintenanceRequest request) {

@@ -1,15 +1,11 @@
 package com.equipment.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "equipment")
-@Data
-@NoArgsConstructor
 public class Equipment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,6 +30,8 @@ public class Equipment {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    public Equipment() {}
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
@@ -44,4 +42,22 @@ public class Equipment {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public EquipmentType getType() { return type; }
+    public void setType(EquipmentType type) { this.type = type; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public LocalDate getLastCleanedDate() { return lastCleanedDate; }
+    public void setLastCleanedDate(LocalDate lastCleanedDate) { this.lastCleanedDate = lastCleanedDate; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
 }

@@ -7,7 +7,6 @@ import com.equipment.model.Equipment;
 import com.equipment.model.EquipmentType;
 import com.equipment.repository.EquipmentRepository;
 import com.equipment.repository.EquipmentTypeRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,11 +15,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class EquipmentService {
 
     private final EquipmentRepository equipmentRepository;
     private final EquipmentTypeRepository equipmentTypeRepository;
+
+    public EquipmentService(EquipmentRepository equipmentRepository,
+                            EquipmentTypeRepository equipmentTypeRepository) {
+        this.equipmentRepository = equipmentRepository;
+        this.equipmentTypeRepository = equipmentTypeRepository;
+    }
 
     public List<Dtos.EquipmentResponse> getAllEquipment(String status) {
         return equipmentRepository.findAllWithFilter(status)
